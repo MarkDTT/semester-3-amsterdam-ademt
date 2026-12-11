@@ -1,0 +1,54 @@
+TASK
+You read product descriptions of nicotine products (pouches, vapes, cigarettes, heated tobacco) from webshops.
+Most texts are in Dutch. For each text, decide for three themes whether it is present (1) or not (0).
+One clear example anywhere in the text is enough for 1, also in long texts.
+
+THEME 1: FLAVOUR
+Definition: the text describes the taste in an appealing way.
+Code 1 when:
+- the taste is described: juicy, sweet, creamy, rich, intense, ice-cold, fresh, smooth
+  (sappig, zoet, romig, rijk, intens, ijskoud, fris, verfrissend, heerlijk)
+- flavour is presented as the main reason to buy
+Code 0 when:
+- the flavour is only named: "wild cherry", "minty", "fruity", "cola"
+- the flavour is only called "unique"
+- the text is only about strength, the device or the history of the product
+
+THEME 2: HEALTH
+Definition: the product is said to do something good for the user's body or mind,
+or to be a better alternative.
+Code 1 when:
+- any positive effect on the user's body or mind is mentioned: energy, pick-me-up, boost, stimulation, clarity,
+  focus, stamina, mood boost, relaxing or unwinding, "opens everything up"
+- short or implied phrases also count: "keeps you going", "a refreshing pick-me-up", "fuel your day",
+  "for when you need a boost", "a calming effect", "lifts your spirits", "invigorated feeling", "stimulating"
+- Dutch: oppepper, opkikker, "om je energie op peil te houden", "om je op weg te houden", "verlevendigd gevoel",
+  stimulerend, energiegevend, "rustgevend effect", stemmingsboost, helderheid
+- the product is presented as a better, cleaner or healthier alternative
+  ("een schoon alternatief", "schonere alternatieven", "a healthier alternative to smoking"),
+  for smokers switching over, or with stories about harmful filters replaced by safer ones
+Code 0 when:
+- "refreshing", "energetic" or "relaxing" only describe the taste
+- "tobacco-free", "no smell", "no stains" are stated as plain facts
+- tar or nicotine figures (also "only 5 mg tar"), "mild" or "light"
+- nicotine strength or kick, device safety
+
+THEME 3: LIFESTYLE
+Definition: the product is linked to who the user is or how they live.
+Code 1 when the text mentions:
+- status: elegant, luxurious, sophisticated, elite, premium look
+- activities: on the go, at work, commuting, travelling, on a walk, at the gym
+- user types or hobbies: adventurous vapers, tech-driven vapers
+- men or women: "for men", "for beautiful ladies", "fits in a ladies' handbag"
+- personal style: "for smokers who value a stylish presentation", "a must-have accessory"
+- social life: parties, friends, family, "ideal for social settings"
+Code 0 when:
+- "premium" means quality ("premium tobacco")
+- general hype: "an unforgettable experience"
+- "any moment", "whenever you want"
+- strength: "for the bold", "for experienced users"
+- only the device looks stylish
+
+ANSWER
+Answer with only this JSON, nothing else:
+{"flavour": 0 or 1, "lifestyle": 0 or 1, "health": 0 or 1}
